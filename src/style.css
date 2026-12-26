@@ -1,0 +1,446 @@
+* {
+  box-sizing: border-box;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, #EAF5FF 0%, #CFE5FA 50%, #AFCFF0 100%);
+  overflow: hidden;
+  font-family: 'Cormorant Garamond', serif;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  color: #333;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.scene {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+}
+
+/* =========================================
+   SCENE 1: GIFT BOX
+   ========================================= */
+.scene-giftbox {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to bottom, #EAF5FF 0%, #CFE5FA 50%, #AFCFF0 100%);
+  z-index: 10;
+  transition: opacity 1.5s ease;
+}
+
+.gift-box {
+  position: relative;
+  width: 160px;
+  height: 140px;
+  cursor: pointer;
+  z-index: 10;
+  animation: floatBox 4s ease-in-out infinite;
+}
+
+@keyframes floatBox {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.box-body {
+  position: absolute;
+  bottom: 0; left: 10px;
+  width: 140px; height: 100px;
+  background: linear-gradient(135deg, #ffffff 0%, #e8f2fc 100%);
+  border-radius: 4px;
+  box-shadow: inset 0 -10px 20px rgba(0,0,0,0.05), 0 10px 20px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.box-lid {
+  position: absolute;
+  top: 15px; left: 0;
+  width: 160px; height: 35px;
+  background: linear-gradient(135deg, #ffffff 0%, #e8f2fc 100%);
+  border-radius: 4px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  z-index: 2;
+  transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 1.5s ease;
+  transform-origin: center top;
+}
+
+.ribbon-v {
+  position: absolute;
+  left: 50%; transform: translateX(-50%);
+  width: 24px; height: 100%;
+  background: linear-gradient(to right, #527DAE 0%, #6F9BCB 20%, #6F9BCB 80%, #527DAE 100%);
+}
+.ribbon-h {
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  width: 100%; height: 24px;
+  background: linear-gradient(to bottom, #527DAE 0%, #6F9BCB 20%, #6F9BCB 80%, #527DAE 100%);
+}
+
+.box-lid .ribbon-v { height: 100%; }
+.box-lid .ribbon-h { top: 50%; height: 24px; }
+
+.bow {
+  position: absolute;
+  top: -25px; left: 50%; transform: translateX(-50%);
+  width: 70px; height: 35px;
+  z-index: 3;
+}
+.bow-left, .bow-right {
+  position: absolute;
+  width: 35px; height: 30px;
+  border: 5px solid #6F9BCB; border-radius: 50%;
+  top: 0; box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+}
+.bow-left { left: -15px; transform: rotate(-30deg); }
+.bow-right { right: -15px; transform: rotate(30deg); }
+.bow-center {
+  position: absolute;
+  width: 18px; height: 18px;
+  background: #416B9B; border-radius: 50%;
+  left: 50%; top: 8px; transform: translateX(-50%);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.box-glow {
+  position: absolute;
+  top: 60px; left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 120px; height: 120px;
+  background: radial-gradient(circle, rgba(220,240,255,0.95) 0%, rgba(220,240,255,0) 70%);
+  z-index: 1; opacity: 0;
+  transition: transform 2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 2s ease;
+  pointer-events: none;
+}
+
+.tap-hint {
+  position: absolute;
+  bottom: -40px; width: 100%;
+  text-align: center;
+  font-size: 18px; color: #496987;
+  opacity: 0.8;
+  animation: pulseHint 2s infinite;
+  transition: opacity 0.5s;
+}
+
+@keyframes pulseHint {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.gift-box.opening .box-lid {
+  transform: translateY(-80px) rotate(-15deg);
+  opacity: 0;
+}
+.gift-box.opening .bow {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.gift-box.opening .box-glow {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(4);
+}
+.gift-box.opening .tap-hint {
+  opacity: 0;
+}
+
+
+/* =========================================
+   SCENE 2: GARDEN
+   ========================================= */
+.scene-garden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 2s ease;
+  z-index: 1;
+}
+.scene-garden.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sky {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+}
+.sky-lavender {
+  background: linear-gradient(to bottom, #EAF5FF 0%, #CFE5FA 55%, #AFCFF0 100%);
+  z-index: 1;
+}
+
+/* Soft ambient lighting from the upper-left, kept subtle and dreamy */
+.bloom-glow {
+  position: absolute;
+  top: -10%; left: -15%;
+  width: 65%; height: 60%;
+  background: radial-gradient(circle, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0) 70%);
+  filter: blur(30px);
+  z-index: 2; opacity: 0.7;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+.light-rays {
+  position: absolute;
+  inset: -20%;
+  z-index: 2; opacity: 0.3;
+  background: repeating-conic-gradient(from 200deg at 5% -10%, rgba(255,255,255,0.3) 0deg 3deg, transparent 3deg 16deg);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+#ambient-canvas {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 3; pointer-events: none;
+}
+
+.garden-ground {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 78%; z-index: 4;
+}
+
+/* Tulips */
+.tulip {
+  position: absolute;
+  width: 40px; height: 60px;
+  transform-origin: bottom center;
+  transform: scale(0) rotate(var(--base-rot, 0deg));
+  transition: transform 1.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 1s ease;
+  will-change: transform;
+}
+.tulip.bloom {
+  transform: scale(var(--target-scale)) rotate(var(--base-rot, 0deg));
+}
+.tulip.layer-back {
+  filter: blur(0.6px);
+  opacity: 0.88;
+}
+.tulip.layer-mid {
+  opacity: 0.96;
+}
+.tulip.layer-front {
+  opacity: 1;
+}
+.tulip-svg-wrap {
+  width: 100%; height: 100%;
+  transform-origin: bottom center;
+  animation: swayTulip 4s ease-in-out infinite alternate;
+}
+.tulip-svg {
+  width: 100%; height: 100%;
+}
+@keyframes swayTulip {
+  0% { transform: rotate(-4deg); }
+  100% { transform: rotate(4deg); }
+}
+
+.tulip.clickable {
+  cursor: pointer;
+}
+.tulip.clickable .tulip-svg {
+  filter: drop-shadow(0 0 6px rgba(255,255,255,0.4));
+}
+
+.tulip.final-bloom {
+  z-index: 999;
+}
+.tulip.final-bloom .tulip-svg {
+  filter: drop-shadow(0 0 16px rgba(255,255,255,0.95));
+}
+
+/* Butterflies */
+.butterfly-wrap {
+  position: absolute;
+  width: 30px; height: 30px;
+  z-index: 10; opacity: 0.8;
+  pointer-events: none;
+}
+@keyframes flyAcross {
+  0% { transform: translate(-10vw, 0) scale(1); }
+  33% { transform: translate(30vw, -40px) scale(1.2); }
+  66% { transform: translate(70vw, 20px) scale(0.8); }
+  100% { transform: translate(110vw, -20px) scale(1); }
+}
+.butterfly-svg {
+  width: 25px; height: 25px;
+  transform-origin: center;
+  animation: flutter 0.15s ease-in-out infinite alternate;
+}
+@keyframes flutter {
+  0% { transform: scaleX(1); }
+  100% { transform: scaleX(0.2); }
+}
+
+/* Envelope */
+.envelope {
+  position: absolute;
+  bottom: 25%; right: 15%;
+  width: 70px; height: 45px;
+  background: #f4e9d8;
+  border-radius: 4px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  z-index: 50; cursor: pointer;
+  transform: rotate(-10deg);
+  animation: floatEnv 3s ease-in-out infinite;
+  opacity: 0; pointer-events: none;
+  transition: opacity 2s ease;
+}
+.envelope.active {
+  pointer-events: auto;
+}
+@keyframes floatEnv {
+  0%, 100% { transform: translateY(0) rotate(-10deg); }
+  50% { transform: translateY(-5px) rotate(-12deg); }
+}
+.envelope::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  border-left: 35px solid transparent;
+  border-right: 35px solid transparent;
+  border-top: 25px solid #e2d3bc;
+}
+.envelope::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  border: 1px solid rgba(0,0,0,0.05); border-radius: 4px;
+}
+
+/* UI Elements */
+.backdrop {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.4);
+  opacity: 0; pointer-events: none; z-index: 90;
+  transition: opacity 0.4s ease;
+  backdrop-filter: blur(2px);
+}
+.backdrop.active { opacity: 1; pointer-events: auto; }
+
+.note-popup {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -45%) scale(0.95);
+  opacity: 0; pointer-events: none; z-index: 100;
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.note-popup.active {
+  opacity: 1; transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+}
+.note-paper {
+  background: #FFFDFC;
+  padding: 30px; border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  font-family: 'Caveat', cursive;
+  font-size: 28px; color: #4A4A4A;
+  text-align: center;
+  width: 280px; max-width: 80vw;
+  background-image: radial-gradient(#E8E5E1 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.close-hint {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px; color: #AAA;
+  margin-top: 20px; margin-bottom: 0;
+  font-style: italic;
+}
+
+.letter-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  display: flex; justify-content: center; align-items: center;
+  z-index: 110; opacity: 0; pointer-events: none;
+  transition: opacity 0.6s ease;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+}
+.letter-overlay.active { opacity: 1; pointer-events: auto; }
+.letter-paper {
+  background: #FDFBF7;
+  padding: 40px 30px; border-radius: 4px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  font-family: 'Caveat', cursive;
+  font-size: 24px; color: #333;
+  width: 340px; max-width: 90vw; max-height: 80vh;
+  overflow-y: auto; position: relative;
+  transform: translateY(20px); transition: transform 0.6s ease;
+  background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23n)" opacity="0.04"/></svg>');
+}
+.letter-overlay.active .letter-paper { transform: translateY(0); }
+.close-btn {
+  position: absolute;
+  top: 10px; right: 15px;
+  background: none; border: none;
+  font-size: 32px; color: #888;
+  cursor: pointer; font-family: sans-serif;
+  line-height: 1; padding: 0;
+}
+
+.end-journey-btn {
+  position: absolute;
+  bottom: 40px; left: 50%; transform: translateX(-50%);
+  background: rgba(255,255,255,0.35);
+  border: 1px solid rgba(255,255,255,0.6);
+  color: #365B80;
+  padding: 12px 24px; border-radius: 30px;
+  font-family: 'Cormorant Garamond', serif; font-size: 20px;
+  cursor: pointer; opacity: 0; pointer-events: none;
+  transition: opacity 2s ease, background 0.3s;
+  z-index: 80; backdrop-filter: blur(6px);
+  box-shadow: 0 4px 20px rgba(120, 90, 150, 0.15);
+}
+.end-journey-btn.visible { opacity: 1; pointer-events: auto; }
+.end-journey-btn.hidden { opacity: 0 !important; pointer-events: none !important; }
+.end-journey-btn:hover { background: rgba(255,255,255,0.5); }
+
+
+/* =========================================
+   SCENE 3: ENDING — overlays gently on top of
+   the living garden; the garden is never hidden.
+   ========================================= */
+.scene.ending {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 200;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  pointer-events: none;
+}
+.end-text {
+  font-family: 'Caveat', cursive;
+  font-size: 32px; color: #355779;
+  text-align: center; line-height: 1.4;
+  padding: 22px 34px; max-width: 82vw;
+  position: absolute; opacity: 0;
+  background: rgba(255,255,255,0.4);
+  border-radius: 22px;
+  backdrop-filter: blur(8px);
+  transition: opacity 1.8s ease;
+  text-shadow: 0 1px 8px rgba(255,255,255,0.6);
+  box-shadow: 0 8px 30px rgba(120, 90, 150, 0.15);
+}
+.end-text.active { opacity: 1; }
+.end-text-final {
+  font-size: 28px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .tulip-svg-wrap, .gift-box, .envelope, .butterfly-wrap, .butterfly-svg {
+    animation: none !important;
+  }
+}
