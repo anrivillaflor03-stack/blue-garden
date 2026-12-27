@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>A Garden in Shades of Blue</title>
+    <meta name="description" content="A little blue garden that blooms just for you." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <script type="module" crossorigin src="/assets/index-DS91hha5.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-yZx-hOoo.css">
+  </head>
+  <body>
+    <!-- Background music -->
+    <audio id="bg-music" loop src="/music.mp3"></audio>
+
+    <div id="app">
+      <!-- Ambient Canvas Overlay (Sparkles, Petals, Stars, Fireflies) -->
+      <canvas id="ambient-canvas"></canvas>
+
+      <!-- Scene 1: Gift Box -->
+      <div class="scene scene-giftbox" id="scene-giftbox">
+        <div class="gift-box" id="gift-box">
+          <div class="box-glow" id="box-glow"></div>
+          <div class="box-body">
+            <div class="ribbon-v"></div>
+            <div class="ribbon-h"></div>
+          </div>
+          <div class="box-lid" id="box-lid">
+            <div class="ribbon-v"></div>
+            <div class="ribbon-h"></div>
+            <div class="bow">
+              <div class="bow-left"></div>
+              <div class="bow-right"></div>
+              <div class="bow-center"></div>
+            </div>
+          </div>
+          <div class="tap-hint">Tap to open</div>
+        </div>
+      </div>
+
+      <!-- Scene 2: Garden -->
+      <div class="scene scene-garden" id="scene-garden">
+        <div class="sky sky-lavender" id="sky-lavender"></div>
+        <div class="bloom-glow"></div>
+        <div class="light-rays"></div>
+
+        <!-- Ground where tulips append -->
+        <div class="garden-ground" id="garden-ground"></div>
+
+        <!-- Interactive Envelope -->
+        <div class="envelope" id="envelope"></div>
+
+        <!-- Ending Trigger -->
+        <button class="end-journey-btn" id="end-journey-btn">Rest here with me...</button>
+
+        <!-- Cinematic Ending overlay (renders on top of the living garden, never covers it) -->
+        <div class="scene ending" id="scene-ending">
+          <p class="end-text" id="end-text-1">I saw what heaven looks like in your eyes.</p>
+          <p class="end-text" id="end-text-2">This garden will always bloom for you.</p>
+          <p class="end-text end-text-final" id="end-text-3">Even if every season changes,<br/>this little garden will always remember<br/>the spring you brought into my life.</p>
+        </div>
+      </div>
+
+      <!-- UI Layer: Popups -->
+      <div class="backdrop" id="backdrop"></div>
+      
+      <div class="note-popup" id="note-popup">
+        <div class="note-paper">
+          <p id="note-text"></p>
+          <p class="close-hint">Tap anywhere to close</p>
+        </div>
+      </div>
+
+      <div class="letter-overlay" id="letter-overlay">
+        <div class="letter-paper">
+          <button class="close-btn" id="close-letter">×</button>
+          <p id="letter-text"></p>
+        </div>
+      </div>
+
+    </div>
+
+  </body>
+</html>
